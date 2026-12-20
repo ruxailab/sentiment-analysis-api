@@ -12,6 +12,9 @@ requests==2.32.3
 torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 transformers==4.48.2
 faster-whisper==1.1.1
+# PyAV 19 removed the metadata_errors argument that faster-whisper 1.1.1 passes
+# to av.open(), so transcription fails with a TypeError on a fresh install.
+av<19
 emoji==0.6.0
 
 pydantic==2.10.6
