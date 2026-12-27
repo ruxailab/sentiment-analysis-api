@@ -28,7 +28,7 @@ Developed as one of the main projects for RuxAiLab for GSoC '24, this tool integ
 
 1. **Input:** Video or audio files are uploaded to the system.
 2. **Pipeline Modules:** 
-   - **Audio Extraction:** Extract audio from video files using MoviePy.
+   - **Audio Extraction:** Extract audio from video files using FFmpeg.
    - **Transcription:** Transcribe the audio using Whisper.
    - **Sentiment Analysis:** Analyze the transcription for sentiment using RoBERTa. Sentiment labels are **POS** (Positive), **NEU** (Neutral), and **NEG** (Negative).
 3. **Output:** Generate a detailed report that includes the transcription along with sentiment analysis for each timestamp.
@@ -145,15 +145,20 @@ This structure helps separate the application logic, configuration files, test f
         ~$ apt-get -y update && apt-get -y upgrade && apt-get install -y --no-install-recommends ffmpeg
         ```
     - **Windows (Win10)**
-        - Follow Tutorial [here](htps://www.youtube.com/watch?v=IECI72XEox0)
+        - Follow Tutorial [here](https://www.youtube.com/watch?v=IECI72XEox0)
         - Add FFmpeg to the system path.    
 8. **Run Flask App**
    -    In Debug Mode  [port 8001]
-        ```bash
-         ~/sentiment-analysis-api$ python3 -m run
-        ```
+        - **Linux**
+            ```bash
+             ~/sentiment-analysis-api$ python3 -m run
+            ```
+        - **Windows**
+            ```bash
+            python -m run
+            ```
 9. **Run API Documentation**
-     - Access the API documentation at: http://localhost:8001/apidocs
+     - Access the API documentation at: http://localhost:8001/docs
    
 <!-- Docker -->
 ### <img align="center" width="60px" src="https://miro.medium.com/v2/resize:fit:1400/1*wXtyhpOL5NK_w39UvZpADQ.gif"> Docker <a id="docker"></a>
